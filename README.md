@@ -25,8 +25,22 @@ A lightweight Rust utility designed to automate the processing of video files in
 
 Before running the script, make sure you have the following installed on your system:
 
-* **Rust**
 * **FFmpeg & FFprobe:** Must be installed and added to your system's environment variables (PATH) so they can be executed from the command line.
+
+---
+
+## Download and Run
+
+1. Download the file for your system from the [latest release](https://github.com/sshsam/vasp-rust/releases/latest) and extract it:
+   * **Windows:** `vasp-windows-x86_64.zip`
+   * **macOS (Apple silicon):** `vasp-macos-arm64.tar.gz`
+   * **macOS (Intel):** `vasp-macos-x86_64.tar.gz`
+   * **Linux:** `vasp-linux-x86_64.tar.gz`
+2. Open a terminal in the folder that holds your videos and run the extracted `vasp` program from there, using its full path. It processes every supported video in that folder and **replaces the originals**.
+
+The programs are not code-signed, so Windows or macOS may warn you the first time you run one.
+
+To build from source instead, install [Rust](https://rustup.rs) and run `cargo build --release`. The program is written to `target/release/`.
 
 ---
 
