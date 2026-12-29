@@ -83,4 +83,7 @@ jobs:
         run: |
           cd dist
           sha256sum vasp-* > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "vasp $GITHUB_REF_NAME" --generate-notes vasp-* SHA256SUMS.txt
+          # The release already exists if the tag was made on GitHub's release page
+          gh release view "$GITHUB_REF_NAME" > /dev/null ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "vasp $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" --clobber vasp-* SHA256SUMS.txt
