@@ -15,6 +15,7 @@ A lightweight Rust utility designed to automate the processing of video files in
 * **Automatic Audio Selection:** Scans all audio streams, filters for English tracks (`eng`, `en`), and picks the best one based on channel count and bitrate.
 * **Lossless Video Copying:** Uses FFmpeg stream copy (`-c:v copy`) for the video track, ensuring zero quality degradation and fast processing times.
 * **Audio Normalization:** Converts selected audio to AAC stereo (`2 channels`, `192 kbps`, `48 kHz`).
+* **Progress Indicator:** Shows a live progress bar with percentage and estimated time remaining for each file, plus its position in the queue.
 * **Clean Up:** Automatically strips global metadata and chapters to keep your files neat.
 * **Safe Processing:** Processes videos using a temporary file and replaces the original only after a successful conversion, cleaning up after itself if any errors occur.
 
