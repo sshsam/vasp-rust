@@ -84,6 +84,15 @@ fn find_best_english_audio(streams: &[Stream]) -> Option<usize> {
         .map(|s| s.index)
 }
 
+/// Picks the ffmpeg audio encoder. WebM only allows Opus or Vorbis audio, so AAC
+/// can't be used there.
+fn audio_encoder(file_path: &Path) -> &'static str {
+    match file_path.extension().and_then(|e| e.to_str()) {
+        Some(ext) if ext.eq_ignore_ascii_case("webm") => "libopus",
+        _ => "aac",
+    }
+}
+
 fn format_time(seconds: f64) -> String {
     let total = seconds.max(0.0).round() as u64;
     format!("{:02}:{:02}:{:02}", total / 3600, total / 60 % 60, total % 60)
@@ -218,7 +227,7 @@ fn process_video(file_path: &Path, position: usize, total: usize) {
             "-map", "0:v:0",
             "-map", &format!("0:{}", best_audio_index),
             "-c:v", "copy",
-            "-c:a", "aac",
+            "-c:a", audio_encoder(file_path),
             "-b:a", "192k",
             "-ac", "2",
             "-ar", "48000",
