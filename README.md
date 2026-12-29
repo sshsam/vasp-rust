@@ -33,14 +33,12 @@ Before running the script, make sure you have the following installed on your sy
 
 1. Download the file for your system from the [latest release](https://github.com/sshsam/vasp-rust/releases/latest) and extract it:
    * **Windows:** `vasp-windows-x86_64.zip`
-   * **macOS (Apple silicon):** `vasp-macos-arm64.tar.gz`
-   * **macOS (Intel):** `vasp-macos-x86_64.tar.gz`
    * **Linux:** `vasp-linux-x86_64.tar.gz`
 2. Open a terminal in the folder that holds your videos and run the extracted `vasp` program from there, using its full path. It processes every supported video in that folder and **replaces the originals**.
 
-The programs are not code-signed, so Windows or macOS may warn you the first time you run one.
+The programs are not code-signed, so Windows may warn you the first time you run one.
 
-To build from source instead, install [Rust](https://rustup.rs) and run `cargo build --release`. The program is written to `target/release/`.
+There is no macOS download, so build from source there. To do that on any system, install [Rust](https://rustup.rs) and run `cargo build --release`. The program is written to `target/release/`.
 
 ---
 
